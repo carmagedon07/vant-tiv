@@ -143,7 +143,7 @@ begin
   -- Verificar que la inspección se creó correctamente antes de enviar correo
   IF l_id_inspeccion IS NOT NULL THEN
     DECLARE
-      l_destinatario  VARCHAR2(320) := 'pcarodi@gmail.com';  -- Email de prueba
+      l_destinatario  VARCHAR2(320) := 'gestionoiaexterno@grupovanti.com';  -- Email de prueba  gestionoiaexterno@grupovanti.com
       l_from          VARCHAR2(320);
       l_asunto        VARCHAR2(200);
       l_body          CLOB;
