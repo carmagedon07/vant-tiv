@@ -136,4 +136,144 @@ begin
   :P12_TIPO_12 := null;
   :P12_VOLUMEN_CO_12 := null;
 
+  -- ============================================================================
+  -- ENVÍO DE NOTIFICACIÓN POR CORREO (solo si el registro fue exitoso)
+  -- ============================================================================
+  
+  -- Verificar que la inspección se creó correctamente antes de enviar correo
+  IF l_id_inspeccion IS NOT NULL THEN
+    DECLARE
+      l_destinatario  VARCHAR2(320) := 'pcarodi@gmail.com';  -- Email de prueba
+      l_from          VARCHAR2(320);
+      l_asunto        VARCHAR2(200);
+      l_body          CLOB;
+      l_mail_id       NUMBER;
+      l_error_msg     VARCHAR2(4000);
+    BEGIN
+      -- Obtener correo institucional desde parámetros
+      BEGIN
+        l_from := rcerti_pkg.valor_parametro('Correo institucional');
+      EXCEPTION
+        WHEN OTHERS THEN
+          l_from := 'noreply@grupovanti.com';  -- Fallback
+      END;
+    
+    -- Construir asunto
+    l_asunto := 'nueva solicitud usuario herramienta RCerti';
+    
+    -- Construir cuerpo del correo (TEXTO PLANO - RF-001)
+    l_body := 'Se ha creado una nueva solicitud para asignar un usuario en la herramienta RCerti para el organismo "' || 
+              :P6_NOMBRE || '"';
+    
+    -- Enviar correo (SOLO TEXTO PLANO - Sin HTML según RF-001)
+    BEGIN
+      l_mail_id := apex_mail.send(
+        p_to        => l_destinatario,
+        p_from      => l_from,
+        p_body      => l_body,
+        p_body_html => NULL,  -- Sin HTML según RF-001
+        p_subj      => l_asunto
+      );
+      
+      dbms_output.put_line('Correo enviado exitosamente. ID: ' || l_mail_id);
+      
+      -- Forzar envío inmediato
+      apex_mail.push_queue;
+      
+      dbms_output.put_line('Cola de correo procesada.');
+      
+    EXCEPTION
+      WHEN OTHERS THEN
+        -- Capturar error de envío pero NO revertir la inspección
+        l_error_msg := SUBSTR(SQLERRM, 1, 4000);
+        dbms_output.put_line('ADVERTENCIA: Error al enviar correo - ' || l_error_msg);
+        
+        -- Opcional: registrar en tabla de log si existe
+        -- INSERT INTO LOG_NOTIFICACIONES_SMTP (...) VALUES (...);
+        
+        -- Continuar sin lanzar excepción para que no se pierda el registro
+    END;
+    
+    END;
+    -- Fin del bloque de envío de correo
+  ELSE
+    dbms_output.put_line('ADVERTENCIA: No se envió correo porque el ID de inspección es NULL');
+  END IF;
+
+  
+  :P11_ID_INSPECCION := l_id_inspeccion;
+  
+  :P12_RECINTO_01 := null;
+  :P12_ID_RECINTO_01 := null;
+  :P12_KW_01 := null;
+  :P12_TIPO_01 := null;
+  :P12_VOLUMEN_CO_01 := null;
+  
+  :P12_RECINTO_02 := null;
+  :P12_ID_RECINTO_02 := null;
+  :P12_KW_02 := null;
+  :P12_TIPO_02 := null;
+  :P12_VOLUMEN_CO_02 := null;
+  
+  :P12_RECINTO_03 := null;
+  :P12_ID_RECINTO_03 := null;
+  :P12_KW_03 := null;
+  :P12_TIPO_03 := null;
+  :P12_VOLUMEN_CO_03 := null;
+
+  :P12_RECINTO_04 := null;
+  :P12_ID_RECINTO_04 := null;
+  :P12_KW_04 := null;
+  :P12_TIPO_04 := null;
+  :P12_VOLUMEN_CO_04 := null;
+
+  :P12_RECINTO_05 := null;
+  :P12_ID_RECINTO_05 := null;
+  :P12_KW_05 := null;
+  :P12_TIPO_05 := null;
+  :P12_VOLUMEN_CO_05 := null;
+
+  :P12_RECINTO_06 := null;
+  :P12_ID_RECINTO_06 := null;
+  :P12_KW_06 := null;
+  :P12_TIPO_06 := null;
+  :P12_VOLUMEN_CO_06 := null;
+
+  :P12_RECINTO_07 := null;
+  :P12_ID_RECINTO_07 := null;
+  :P12_KW_07 := null;
+  :P12_TIPO_07 := null;
+  :P12_VOLUMEN_CO_07 := null;
+
+  :P12_RECINTO_08 := null;
+  :P12_ID_RECINTO_08 := null;
+  :P12_KW_08 := null;
+  :P12_TIPO_08 := null;
+  :P12_VOLUMEN_CO_08 := null;
+
+  :P12_RECINTO_09 := null;
+  :P12_ID_RECINTO_09 := null;
+  :P12_KW_09 := null;
+  :P12_TIPO_09 := null;
+  :P12_VOLUMEN_CO_09 := null;
+
+  :P12_RECINTO_10 := null;
+  :P12_ID_RECINTO_10 := null;
+  :P12_KW_10 := null;
+  :P12_TIPO_10 := null;
+  :P12_VOLUMEN_CO_10 := null;
+
+  :P12_RECINTO_11 := null;
+  :P12_ID_RECINTO_11 := null;
+  :P12_KW_11 := null;
+  :P12_TIPO_11 := null;
+  :P12_VOLUMEN_CO_11 := null;
+
+
+  :P12_RECINTO_12 := null;
+  :P12_ID_RECINTO_12 := null;
+  :P12_KW_12 := null;
+  :P12_TIPO_12 := null;
+  :P12_VOLUMEN_CO_12 := null;
+
 end;
