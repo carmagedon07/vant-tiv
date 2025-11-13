@@ -1,0 +1,139 @@
+declare
+  l_id_organismo number;
+  l_id_inspeccion number;
+  l_poliza varchar2(20);
+begin
+
+
+/*
+  select   id
+  into     l_id_organismo
+  from     rce_organismos$
+  where    upper (usuario_login) = upper (:APP_USER);
+*/
+
+   --  Organismo para pruebas
+  l_id_organismo := 209272566723957822210416422901852565939;
+  
+  i_l (':P7_HORA_INICIO = ' || :P7_HORA_INICIO);
+  i_l (':P7_HORA_FIN    = ' || :P7_HORA_FIN);
+  
+  IF :P5_CUENTA_CONTRATO LIKE '%-%' 
+  THEN
+     l_poliza := :P5_CUENTA_CONTRATO;
+  ELSE
+     l_poliza := null;
+  END IF;
+  
+  rcerti_pkg.crea_inspeccion (
+    p_id_organismo => l_id_organismo,
+    p_cuenta_contrato => :P6_CUENTA_CONTRATO,
+    p_poliza => l_poliza,
+    p_proceso => :P5_PROCESO,
+    p_nombre_cliente => :P6_NOMBRE,
+    p_division => :P6_DISTRIBUIDOR,
+    p_municipio => :P6_MUNICIPIO,
+    p_direccion => :P6_DIRECCION,
+    p_medidor => :P6_MEDIDOR,
+    p_resultado => :P7_RESULTADO_INSPECCION,
+    p_fecha_inspeccion => :P7_FECHA_INSPECCION,
+--    p_hora_inicio => null,
+--    p_hora_fin => null,    
+    p_hora_inicio => :P7_HORA_INICIO,
+    p_hora_fin => :P7_HORA_FIN,
+    p_inspector => :P7_INSPECTOR,
+    p_vacio_interno_sn => :P7_VACIO_INTERNO_SN,
+    p_aplica_excp_norma_sn => :P7_APLICA_EXCEPCION_NORMA_SN,
+    p_presion_dinamica => :P7_PRESION_DINAMICA,
+    p_presion_estatica => :P7_PRESION_ESTATICA,
+    p_medida => :P7_MEDIDA,
+    p_numero_certificado => :P7_NUMERO_CERTIFICADO,
+    p_defectos => :P7_DEFECTOS,
+    p_observaciones => :P7_OBSERVACIONES,
+    p_lectura => :P7_LECTURA,
+    p_radicado_suspension => :P7_RADICADO_SUSPENSION,
+    p_nombre_atendio => :P9_NOMBRE,
+    p_nro_identificacion_atendio => :P9_NRO_IDENTIFICACION,
+    p_vinculo_atendio => :P9_VINCULO,
+    p_direccion_atendio => :P9_DIRECCION,
+    p_telefono_atendio => :P9_TELEFONO,
+    p_id_file => :P10_ID,
+    p_id_inspeccion => l_id_inspeccion
+  );
+  
+  :P11_ID_INSPECCION := l_id_inspeccion;
+  
+  :P12_RECINTO_01 := null;
+  :P12_ID_RECINTO_01 := null;
+  :P12_KW_01 := null;
+  :P12_TIPO_01 := null;
+  :P12_VOLUMEN_CO_01 := null;
+  
+  :P12_RECINTO_02 := null;
+  :P12_ID_RECINTO_02 := null;
+  :P12_KW_02 := null;
+  :P12_TIPO_02 := null;
+  :P12_VOLUMEN_CO_02 := null;
+  
+  :P12_RECINTO_03 := null;
+  :P12_ID_RECINTO_03 := null;
+  :P12_KW_03 := null;
+  :P12_TIPO_03 := null;
+  :P12_VOLUMEN_CO_03 := null;
+
+  :P12_RECINTO_04 := null;
+  :P12_ID_RECINTO_04 := null;
+  :P12_KW_04 := null;
+  :P12_TIPO_04 := null;
+  :P12_VOLUMEN_CO_04 := null;
+
+  :P12_RECINTO_05 := null;
+  :P12_ID_RECINTO_05 := null;
+  :P12_KW_05 := null;
+  :P12_TIPO_05 := null;
+  :P12_VOLUMEN_CO_05 := null;
+
+  :P12_RECINTO_06 := null;
+  :P12_ID_RECINTO_06 := null;
+  :P12_KW_06 := null;
+  :P12_TIPO_06 := null;
+  :P12_VOLUMEN_CO_06 := null;
+
+  :P12_RECINTO_07 := null;
+  :P12_ID_RECINTO_07 := null;
+  :P12_KW_07 := null;
+  :P12_TIPO_07 := null;
+  :P12_VOLUMEN_CO_07 := null;
+
+  :P12_RECINTO_08 := null;
+  :P12_ID_RECINTO_08 := null;
+  :P12_KW_08 := null;
+  :P12_TIPO_08 := null;
+  :P12_VOLUMEN_CO_08 := null;
+
+  :P12_RECINTO_09 := null;
+  :P12_ID_RECINTO_09 := null;
+  :P12_KW_09 := null;
+  :P12_TIPO_09 := null;
+  :P12_VOLUMEN_CO_09 := null;
+
+  :P12_RECINTO_10 := null;
+  :P12_ID_RECINTO_10 := null;
+  :P12_KW_10 := null;
+  :P12_TIPO_10 := null;
+  :P12_VOLUMEN_CO_10 := null;
+
+  :P12_RECINTO_11 := null;
+  :P12_ID_RECINTO_11 := null;
+  :P12_KW_11 := null;
+  :P12_TIPO_11 := null;
+  :P12_VOLUMEN_CO_11 := null;
+
+
+  :P12_RECINTO_12 := null;
+  :P12_ID_RECINTO_12 := null;
+  :P12_KW_12 := null;
+  :P12_TIPO_12 := null;
+  :P12_VOLUMEN_CO_12 := null;
+
+end;
