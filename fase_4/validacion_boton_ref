@@ -1,0 +1,44 @@
+declare
+    l_respuesta    clob;
+    l_type         varchar2(10);
+    l_mensaje      varchar2(4000);
+begin
+    apex_debug.message('Valor de cuenta: %s', :P5_CUENTA_CONTRATO);
+
+    recertif_consulta_cuenta_contrato_ws_sap(
+        p_cuenta_contrato => :P5_CUENTA_CONTRATO,
+        p_respuesta       => l_respuesta
+    );
+
+    -- Si viene vacía, directamente es FALSE
+    if l_respuesta is null or dbms_lob.getlength(l_respuesta) = 0 then
+        apex_debug.message('Respuesta vacía del servicio');
+        return false;
+    end if;
+
+    apex_debug.message('Respuesta JSON: %s', l_respuesta);
+
+    -- Parsear JSON
+    apex_json.parse(l_respuesta);
+
+    -- Extraer campos
+    l_type := apex_json.get_varchar2('consultaCuentaContratoResponse.Return.DATOS_LECTURA.TYPE');
+    l_mensaje := apex_json.get_varchar2('consultaCuentaContratoResponse.Return.DATOS_LECTURA.MENSAJE');
+
+    apex_debug.message('TYPE: %s - MENSAJE: %s', l_type, l_mensaje);
+
+    -- Validación lógica según TYPE
+    if l_type = 'E' then
+        -- Error del servicio → VALIDACIÓN FALLA
+        apex_debug.message('Error de negocio: %s', l_mensaje);
+        return false;
+    end if;
+
+    -- Si llegó aquí, validación OK
+    return true;
+
+exception
+    when others then
+        apex_debug.message('Error en validación: %s', SQLERRM);
+        return false;
+end;
